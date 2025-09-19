@@ -39,12 +39,15 @@ class ResultsScreen extends StatelessWidget {
           children: [
             Text(
               'You answered $numCorrectQuestions out of $numTotalQuestions questions correctly',
-              style: TextStyle(color: Color(0xFF394A51)),
+              style: TextStyle(
+                color: Color(0xFF394A51),
+                fontWeight: FontWeight.bold,
+              ),
             ),
             SizedBox(height: 40),
             QuestionsSummary(getSummaryData()),
             SizedBox(height: 70),
-            TextButton(onPressed: () {}, child: Text('Restart quiz')),
+            ElevatedButton(onPressed: () {}, child: Text('Restart quiz')),
           ],
         ),
       ),
