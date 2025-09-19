@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:first_app/data/questions.dart';
 import 'package:first_app/questions_summary.dart';
 import 'package:flutter/material.dart';
@@ -31,12 +29,13 @@ class ResultsScreen extends StatelessWidget {
       return data['user_answer'] == data['correct_answer'];
     }).length;
 
-    return SizedBox(
+    return Container(
       width: double.infinity,
-      child: Container(
-        margin: EdgeInsets.all(40),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
         child: Column(
           children: [
+            SizedBox(height: 50),
             Text(
               'You answered $numCorrectQuestions out of $numTotalQuestions questions correctly',
               style: TextStyle(
@@ -44,10 +43,8 @@ class ResultsScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 40),
-            QuestionsSummary(getSummaryData()),
-            SizedBox(height: 70),
-            ElevatedButton(onPressed: () {}, child: Text('Restart quiz')),
+            SizedBox(height: 30),
+            SingleChildScrollView(child: QuestionsSummary(getSummaryData())),
           ],
         ),
       ),
